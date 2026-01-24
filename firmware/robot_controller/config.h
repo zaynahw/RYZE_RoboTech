@@ -1,14 +1,17 @@
 #pragma once
 
-// Motor pins
-#define LEFT_DIR_PIN   -1
-#define LEFT_PWM_PIN   -1
-#define RIGHT_DIR_PIN  -1
-#define RIGHT_PWM_PIN  -1
+// L298N Motor pins
+#define LEFT_IN1 32
+#define LEFT_IN2 33
+#define LEFT_ENA 35  // PWM for left motor
+
+#define RIGHT_IN3 25
+#define RIGHT_IN4 26
+#define RIGHT_ENB 27  // PWM for right motor
 
 // Ultrasonic sensor pins
-#define ULTRASONIC_TRIG -1
-#define ULTRASONIC_ECHO -1
+#define ULTRASONIC_TRIG 10
+#define ULTRASONIC_ECHO 11
 
 // Constants
 #define MAX_SPEED 255
