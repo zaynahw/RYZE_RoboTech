@@ -1,3 +1,3 @@
 #pragma once
 
-void decideMovement();
+void autonomousNavigate(float distance);
