@@ -1,0 +1,11 @@
+# Arduino build files
+*.hex
+*.elf
+*.bin
+build/
+.cache/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
