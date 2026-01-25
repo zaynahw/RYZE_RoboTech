@@ -1,13 +1,25 @@
+#include <Arduino.h>
+
 #include "navigation.h"
-#include "sensors.h"
 #include "motors.h"
+#include "config.h"
 
-void decideMovement() {
-  int dist = getDistance();
+void autonomousNavigate(float distance) {
+    if (distance < 0) {
+        stopMotors();
+        return;
+    }
 
-  if (dist < 20) {
-    setMotorSpeed(0, 0);
-  } else {
-    setMotorSpeed(150, 150);
-  }
+    if (distance > SAFE_DISTANCE) {
+        moveForward(MAX_SPEED);
+    }
+    else if (distance > DANGER_DISTANCE) {
+        turnLeft(TURN_SPEED);
+    }
+    else {
+        stopMotors();
+        delay(200);
+        turnRight(TURN_SPEED);
+        delay(400);
+    }
 }
